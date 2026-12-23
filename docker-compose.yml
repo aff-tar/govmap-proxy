@@ -1,0 +1,45 @@
+# Portable compose file: host specifics live only in .env.
+# Ingress (Tailscale Serve today, Caddy/Nginx/Traefik later) connects to
+# ${BIND_ADDR}:${BIND_PORT}; the container never binds a public interface.
+name: govmap-proxy
+
+services:
+  mapproxy:
+    build:
+      context: .
+      args:
+        MAPPROXY_VERSION: ${MAPPROXY_VERSION:-8.1.1}
+        GUNICORN_VERSION: ${GUNICORN_VERSION:-27.0.1}
+    image: govmap-proxy:mapproxy-${MAPPROXY_VERSION:-8.1.1}
+    container_name: govmap-proxy
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    env_file: .env
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${BIND_PORT:-8091}:8080"
+    volumes:
+      - "${HOST_DATA_DIR:-./data}:/data"
+      - "./mapproxy.yaml:/app/mapproxy.yaml:ro"
+      - "./config.py:/app/config.py:ro"
+    read_only: true
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,nodev,size=64m"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: ${MEM_LIMIT:-1g}
+    memswap_limit: ${MEM_LIMIT:-1g}
+    networks: [govmap]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  govmap:
+    ipam:
+      config:
+        - subnet: ${DOCKER_SUBNET:-172.31.208.0/24}
+          gateway: ${DOCKER_GATEWAY:-172.31.208.1}

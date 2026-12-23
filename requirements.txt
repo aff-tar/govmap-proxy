@@ -1,0 +1,5 @@
+# Python 3.12 runtime libraries for MapProxy (pinned after a clean build
+# on 2026-12-23). MapProxy and gunicorn are pinned via Dockerfile build args.
+Pillow==13.0.0
+PyYAML==6.0.5
+pyproj==3.8.0

@@ -1,0 +1,7 @@
+.env
+compose.override.yml
+.cache-prune.lock
+data/
+logs/
+__pycache__/
+*.pyc
