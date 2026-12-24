@@ -28,7 +28,7 @@ def main(path: str) -> int:
         return 1
 
     for src_name, src_conf in (conf.configuration.get("sources") or {}).items():
-        url = (src_conf or {}).get("url")
+        url = (src_conf or {}).get("url") or ((src_conf or {}).get("req") or {}).get("url")
         if url is not None and (not str(url).strip() or "${" in str(url)):
             print(f"[validate] ERROR: invalid or unexpanded url on source '{src_name}': {url!r}", file=sys.stderr)
             return 1

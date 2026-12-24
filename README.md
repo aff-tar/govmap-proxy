@@ -1,6 +1,6 @@
 # GovMap Tile Proxy
 
-Portable, self-hosted [MapProxy](https://mapproxy.org/) (`8.1.1`) + Gunicorn Docker service that proxies and caches all 6 Israeli [GovMap](https://www.govmap.gov.il/) `EPSG:3857` XYZ basemaps behind loopback (`127.0.0.1`), ready for private Tailscale Serve exposure or a public reverse proxy (Caddy / Nginx / Traefik).
+Portable, self-hosted [MapProxy](https://mapproxy.org/) (`8.1.1`) + Gunicorn Docker service that proxies and caches all 6 Israeli [GovMap](https://www.govmap.gov.il/) `EPSG:3857` XYZ basemaps plus national parks & nature reserves overlays behind loopback (`127.0.0.1`), ready for private Tailscale Serve exposure or a public reverse proxy (Caddy / Nginx / Traefik).
 
 ## Why a Proxy?
 
@@ -25,12 +25,12 @@ The 2025+ GovMap revamp serves basemaps directly in Web Mercator (`EPSG:3857`, n
 ├── config.py                # WSGI entrypoint (/healthz, CORS preflight, optional auth)
 ├── docker-compose.yml       # Hardened loopback-only service definition
 ├── entrypoint.sh            # Env checks, strict config validation, Gunicorn launch
-├── mapproxy.yaml            # 6 GovMap basemaps (TMS XYZ + WMTS, demo disabled)
+├── mapproxy.yaml            # 6 GovMap basemaps + 2 parks overlays (TMS XYZ + WMTS, demo disabled)
 ├── requirements.txt         # Pinned runtime Python dependencies
 ├── validate.py              # Strict MapProxy + auth config validator
 └── scripts/
     ├── cache-prune.sh       # Oldest-first tile eviction above CACHE_MAX_BYTES
-    └── e2e_test.py          # End-to-end check (/healthz, OPTIONS, all 6 layers)
+    └── e2e_test.py          # End-to-end check (/healthz, OPTIONS, all 8 layers)
 ```
 
 ## Quick Start
@@ -74,6 +74,8 @@ Replace `<host>` with `https://<node>.<tailnet>.ts.net` (or `http://127.0.0.1:80
 | `govmap_cir` | Color-infrared (CIR) | `image/jpeg` | `4..20` | `<host>/tiles/govmap_cir/GLOBAL_WEBMERCATOR/{z}/{x}/{y}.jpeg` |
 | `govmap_historic` | Historic 1935 (1:100k) | `image/png` | `9..15` | `<host>/tiles/govmap_historic/GLOBAL_WEBMERCATOR/{z}/{x}/{y}.png` |
 | `govmap_topo25k` | Topographic 1:25,000 | `image/png` | `14..18` | `<host>/tiles/govmap_topo25k/GLOBAL_WEBMERCATOR/{z}/{x}/{y}.png` |
+| `govmap_parks` | Parks & reserves (detailed plans, transparent) | `image/png` | `0..20` | `<host>/tiles/govmap_parks/GLOBAL_WEBMERCATOR/{z}/{x}/{y}.png` |
+| `govmap_parks_legacy` | Parks & reserves (legacy, transparent) | `image/png` | `0..20` | `<host>/tiles/govmap_parks_legacy/GLOBAL_WEBMERCATOR/{z}/{x}/{y}.png` |
 
 ## Verification & Maintenance
 

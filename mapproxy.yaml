@@ -45,6 +45,14 @@ layers:
     title: GovMap Topo 1:25000 (EPSG:3857)
     sources: [govmap_topo25k_cache]
 
+  - name: govmap_parks
+    title: GovMap National Parks and Nature Reserves - Detailed Plans (EPSG:3857)
+    sources: [govmap_parks_cache]
+
+  - name: govmap_parks_legacy
+    title: GovMap National Parks and Nature Reserves - Legacy (EPSG:3857)
+    sources: [govmap_parks_legacy_cache]
+
 caches:
   govmap_streets_cache:
     grids: [GLOBAL_WEBMERCATOR]
@@ -116,6 +124,28 @@ caches:
       type: file
       directory_layout: tms
 
+  govmap_parks_cache:
+    grids: [GLOBAL_WEBMERCATOR]
+    sources: [govmap_parks_src]
+    format: image/png
+    meta_size: [2, 2]
+    meta_buffer: 32
+    minimize_meta_requests: true
+    cache:
+      type: file
+      directory_layout: tms
+
+  govmap_parks_legacy_cache:
+    grids: [GLOBAL_WEBMERCATOR]
+    sources: [govmap_parks_legacy_src]
+    format: image/png
+    meta_size: [2, 2]
+    meta_buffer: 32
+    minimize_meta_requests: true
+    cache:
+      type: file
+      directory_layout: tms
+
 sources:
   govmap_streets_src:
     type: tile
@@ -135,6 +165,36 @@ sources:
       403:
         response: transparent
         cache: false
+
+  govmap_parks_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
+
+  govmap_parks_legacy_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LEGACY_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
 
   govmap_ortho_src:
     type: tile
@@ -178,6 +238,36 @@ sources:
         response: transparent
         cache: false
 
+  govmap_parks_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
+
+  govmap_parks_legacy_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LEGACY_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
+
   govmap_cir_src:
     type: tile
     url: ${GOVMAP_CIR_URL}
@@ -216,6 +306,36 @@ sources:
         response: transparent
         cache: false
 
+  govmap_parks_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
+
+  govmap_parks_legacy_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LEGACY_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
+
   govmap_topo25k_src:
     type: tile
     url: ${GOVMAP_TOPO25K_URL}
@@ -234,6 +354,36 @@ sources:
       403:
         response: transparent
         cache: false
+
+  govmap_parks_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
+
+  govmap_parks_legacy_src:
+    type: wms
+    req:
+      url: ${GOVMAP_PARKS_WMS_URL}
+      layers: ${GOVMAP_PARKS_LEGACY_LAYERS}
+      transparent: true
+    supported_srs: ['EPSG:3857']
+    coverage:
+      bbox: [33.8, 29.3, 36.1, 33.6]
+      srs: 'EPSG:4326'
+    http:
+      headers:
+        User-Agent: ${GOVMAP_USER_AGENT}
+        Referer: ${GOVMAP_REFERER}
 
 grids:
   # Explicitly define GLOBAL_WEBMERCATOR with num_levels: 21 (z0..z20) so

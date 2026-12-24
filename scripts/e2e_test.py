@@ -131,4 +131,33 @@ if "govmap_ortho" in z14_imgs and "govmap_combined" in z14_imgs:
     ok &= diff_ok
     print(f"combined_vs_ortho z=14 mean_abs_diff={mad:.2f}  {'PASS' if diff_ok else 'FAIL'}")
 
+# 4. National parks & nature reserves overlays at Mount Carmel (32.73, 35.01)
+for park_layer in ("govmap_parks", "govmap_parks_legacy"):
+    for z in (13, 14):
+        px, py = xyz(32.73, 35.01, z)
+        purl = f"{BASE}/tiles/{park_layer}/GLOBAL_WEBMERCATOR/{z}/{px}/{py}.png"
+        hdr = {"Origin": "https://example.invalid"}
+        s1, h1, b1, ms1 = fetch(purl, headers=hdr)
+        s2, h2, b2, ms2 = fetch(purl, headers=hdr)
+        stddev = 0.0
+        size = None
+        mode = None
+        if s1 == 200 and b1:
+            try:
+                im = Image.open(io.BytesIO(b1))
+                mode = im.mode
+                size = im.size
+                stddev = sum(ImageStat.Stat(im.convert("RGB")).stddev) / 3
+            except Exception:
+                size = None
+        good = (
+            s1 == 200 and s2 == 200
+            and h1.get("content-type") == "image/png"
+            and h1.get("access-control-allow-origin") == WANT_CORS
+            and size == (256, 256) and stddev > 5 and b1 == b2
+        )
+        ok &= good
+        print(f"{park_layer:21s} z={z} x={px} y={py}  {'PASS' if good else 'FAIL'}")
+        print(f"  status={s1}/{s2} type={h1.get('content-type')} mode={mode} bytes={len(b1)} stddev={stddev:.1f} 1st={ms1:.0f}ms 2nd={ms2:.0f}ms")
+
 sys.exit(0 if ok else 1)
